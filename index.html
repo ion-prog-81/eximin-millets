@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c7e4f9">
+<title>Суперфуды будущего из прошлого · Эксимин</title>
+<meta name="description" content="Просо, сорго и киноа оптом из Индии. Выберите культуру для своего продукта, посмотрите фотографии зерна и запросите образцы у Эксимин.">
+<link rel="preload" href="assets/meadow.webp" as="image">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" as="font" type="font/ttf" href="assets/manrope-bold.ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="grains.js"></script>
+<script defer src="wind.js"></script>
+<script defer src="assets/previews.js"></script>
+<script defer src="products.js"></script>
+<script defer src="market.js"></script>
+<script defer src="compare.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><g stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></g></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4" stroke-width="1.9"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+</defs>
+</svg>
+<header>
+<a class="brand" href="#meadow"><img src="assets/eximin-ru.svg" alt="Эксимин"></a>
+<nav>
+<div class="languages"><button lang="ru" data-lang="ru">RU</button><span></span><button lang="en" data-lang="en">EN</button></div>
+<a class="compareNav" href="#compare" data-t="compare">Сравнить</a>
+<a class="applications" href="#products" data-t="products">Применение</a>
+<button class="catalog button" aria-haspopup="dialog"><svg><use href="#grid"/></svg><span data-t="all"></span></button>
+<button class="button cta" data-request data-t="cta" aria-haspopup="dialog"></button>
+</nav>
+</header>
+<main id="home">
+<div id="landscape">
+<div id="world">
+<img id="photo" src="assets/meadow.webp" alt="" draggable="false">
+<canvas id="air" aria-hidden="true"></canvas>
+<div id="targets"></div>
+</div>
+</div>
+<div class="title">
+<h1><span data-t="hero">Суперфуды будущего</span><br><span data-t="line">из прошлого</span></h1>
+<p data-t="strap"></p>
+</div>
+<footer>
+<button class="button audio" aria-pressed="false"><svg><use href="#sound"/></svg><span data-t="sound"></span></button>
+<div class="hint"><svg viewBox="0 0 24 28"><rect x="5" y="2" width="14" height="24" rx="7"/><path d="M12 8v4"/></svg><span></span></div>
+<button class="button cta" data-request data-t="cta" aria-haspopup="dialog"></button>
+<div class="tools">
+<button id="hide" class="button" aria-pressed="false"><svg><use href="#eye"/></svg></button>
+<button id="full" class="button"><svg><use href="#expand"/></svg></button>
+</div>
+</footer>
+<div id="card" hidden role="region"></div>
+</main>
+<main id="page" hidden></main>
+<dialog id="library" aria-labelledby="libtitle"></dialog>
+<dialog id="request" aria-labelledby="requestTitle"></dialog>
+<dialog id="viewer" aria-labelledby="viewTitle"></dialog>
+<audio id="ambience" src="assets/breeze.wav" loop preload="none"></audio>
+</body></html>

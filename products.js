@@ -1,0 +1,47 @@
+// Product ideas are shared by the crop profiles, meadow and application guide.
+// Each translation contains a product idea, ingredient form and its use.
+const formats = {
+ ru:['Батончики','Завтраки','Каши','Выпечка','Паста и лапша','Готовые блюда'],
+ en:['Bars','Cereals','Porridge','Baking','Pasta & noodles','Meals']
+};
+const products = [
+ {cat:0,ids:['proso','foxtail','quinoa','sorghum'],
+  ru:['Ореховые батончики','Воздушное зерно','Смешайте воздушные зёрна с кусочками орехов и семечками. В плотной основе из финиковой пасты они создают лёгкую хрустящую прослойку.'],
+  en:['Nut bars','Puffed grain','Mix puffed grains with chopped nuts and seeds. They add a light, crisp layer to a dense date paste base.']},
+ {cat:0,ids:['little','barnyard','foxtail','kodo'],
+  ru:['Фруктовые батончики','Зерновая смесь','Добавьте хрустящие кусочки нескольких злаков к кураге и изюму. Фруктовое пюре свяжет их в мягкий батончик с заметными вкраплениями зерна.'],
+  en:['Fruit bars','Mixed grains','Fold mixed cereal crisps into chopped apricots and raisins. Fruit purée binds the pieces into a soft bar with visible grains.']},
+ {cat:1,ids:['proso','little','barnyard','pearl','quinoa'],
+  ru:['Мюсли с ягодами','Хлопья','Соедините хлопья нескольких культур с сушёными ягодами и семечками. Для мюсли, которые едят с йогуртом, возьмите хлопья, готовые к употреблению.'],
+  en:['Berry muesli','Flakes','Combine flakes from several grains with dried berries and seeds. Choose ready-to-eat flakes for muesli served with yoghurt.']},
+ {cat:1,ids:['foxtail','sorghum','browntop','quinoa'],
+  ru:['Хрустящая гранола','Воздушное зерно','Добавьте воздушные зёрна к остывшей граноле с миндалём и кокосом. Лёгкие зёрна будут чередоваться с плотными запечёнными кусочками.'],
+  en:['Crunchy granola','Puffed grain','Stir puffed grains into cooled almond and coconut granola for a contrast between airy grains and dense baked clusters.']},
+ {cat:2,ids:['proso','little','pearl','kodo','browntop'],
+  ru:['Каша с тыквой','Крупа','Сочетайте крупу с кубиками тыквы и корицей. Для сухой смеси подойдут сушёная тыква и крупа с одинаковым временем варки.'],
+  en:['Pumpkin porridge','Hulled grain','Pair grains with diced pumpkin and cinnamon. For a dry mix, choose dried pumpkin and grains with matching cooking times.']},
+ {cat:2,ids:['proso','barnyard','foxtail','little'],
+  ru:['Порционная каша с яблоком','Хлопья быстрого приготовления','Смешайте хлопья с сушёным яблоком и корицей. В порционном пакетике можно сочетать несколько видов хлопьев, которые одновременно размягчаются при заваривании.'],
+  en:['Apple porridge pots','Instant flakes','Blend instant flakes with dried apple and cinnamon. Combine flakes that soften at the same rate when steeped in hot water.']},
+ {cat:2,ids:['finger'],
+  ru:['Кремовая каша из раги','Мука','Смешайте муку раги с рисовой мукой. При варке получается густая каша с однородной текстурой, которую можно дополнить банановым пюре.'],
+  en:['Smooth ragi porridge','Flour','Blend finger millet flour with rice flour. The mixture cooks into a smooth, thick porridge that pairs well with banana purée.']},
+ {cat:3,ids:['finger','browntop','sorghum','little'],
+  ru:['Печенье с кунжутом','Мука','Замените часть привычной муки в песочном тесте зерновой мукой. Добавьте кунжут или дроблёные орехи и подберите долю муки по рассыпчатости готового печенья.'],
+  en:['Sesame biscuits','Flour','Replace some of the flour in a shortbread dough with finely milled grain. Add sesame seeds or chopped nuts and adjust the blend for the desired crumb.']},
+ {cat:3,ids:['pearl','finger','sorghum','barnyard','quinoa'],
+  ru:['Лепёшки и хлебцы','Мука','Для мягких лепёшек смешайте зерновую муку с пшеничной. Для тонких хлебцев добавьте семена льна и раскатайте тесто тонким слоем.'],
+  en:['Flatbreads and crispbread','Flour','Blend the grain flour with wheat flour for soft flatbreads. For crispbread, add linseed and roll the dough thinly.']},
+ {cat:4,ids:['finger','pearl','kodo','barnyard','little','foxtail','sorghum'],
+  ru:['Многозерновые макароны','Смесь муки','Добавьте муку выбранной культуры к муке из твёрдой пшеницы. На пробной партии короткой пасты проверьте, как изделия держат форму после варки.'],
+  en:['Multigrain pasta','Flour blend','Blend flour from the selected grain with durum wheat semolina. Test a small batch of short pasta to see how it holds its shape after cooking.']},
+ {cat:4,ids:['proso'],
+  ru:['Рисово-пшённая лапша','Пшённая мука','Соедините муку из шлифованного пшена с рисовой. Для порционной лапши в брикетах подберите пропорцию, при которой нити сохраняют упругость после приготовления.'],
+  en:['Rice and millet noodles','Millet flour','Mix flour milled from hulled proso millet with rice flour. For individual noodle cakes, test the blend for springy strands after cooking.']},
+ {cat:5,ids:['proso','quinoa','little'],
+  ru:['Овощные котлеты','Варёная крупа','Соедините сваренную крупу с измельчёнными грибами и луком. Часть крупы разомните для связности, а остальные зёрна оставьте целыми для текстуры.'],
+  en:['Vegetable patties','Cooked grain','Combine cooked grains with finely chopped mushrooms and onions. Mash some grains to help bind the patties and leave the rest whole for texture.']},
+ {cat:5,ids:['kodo','foxtail','barnyard','quinoa','sorghum','pearl'],
+  ru:['Гарнир с овощами','Целое зерно','Смешайте рассыпчатую варёную крупу с запечённым перцем, морковью и зеленью. Такой гарнир подойдёт для готового обеда или зернового салата.'],
+  en:['Vegetable grain bowls','Whole kernels','Toss cooked grains with roasted peppers, carrots and herbs. Use the mixture as a side in a prepared meal or as the base for a grain salad.']}
+];

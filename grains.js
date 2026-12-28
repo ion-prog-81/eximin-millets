@@ -1,0 +1,54 @@
+// Supplier data. Protein and fibre in g, iron and calcium in mg per 100 g dry grain.
+// Locations are in coordinates of the original 1672 by 941 panorama.
+const grains = [
+{
+ id:'barnyard',name:'Barnyard Millet',latin:'Echinochloa frumentacea',pos:[87,564,146,224],nut:[11.5,10,5.5,22],
+ ru:['Просо барнярд','Светло-бежевое зерно созревает всего за 45–60 дней. В Индии из него готовят постные блюда.','Плотная метёлка состоит из коротких веточек, на которых зёрна сидят тесными группами.','Крупу можно подать вместо риса, сварить из неё кашу или сделать хлопья для завтрака. Муку используют в выпечке.','Этот злак выращивают в Индии, Китае и Японии. Во время некоторых индийских постов он заменяет привычные крупы.'],
+ en:['Indian barnyard millet','The pale beige grain matures in just 45–60 days. In India it features in traditional fasting dishes.','Look for a compact seed head with short branches bearing tight clusters of small grains.','Serve the grains in place of rice, cook them into porridge or roll them into breakfast flakes. The flour also works in baking.','Farmers grow barnyard millets in India, China and Japan. In India, the grain takes the place of everyday cereals during certain fasts.']
+},
+{
+ id:'foxtail',name:'Foxtail Millet',latin:'Setaria italica',pos:[269,188,292,235],nut:[11.5,10,4.5,30],
+ ru:['Щетинник итальянский','У золотистых зёрен нежный ореховый вкус. В гарнирах они хорошо заменяют рис.','Пушистая метёлка изгибается под тяжестью зёрен. По форме она напоминает лисий хвост, отсюда и английское название foxtail.','Для тёплого гарнира смешайте варёную крупу с запечёнными овощами. Из зерна также делают хлопья и хрустящие снеки.','Около восьми тысяч лет назад щетинник начали выращивать в Китае. Это одна из древнейших зерновых культур Восточной Азии.'],
+ en:['Italian millet','The golden grains have a delicate nutty flavour. Try them in a side dish in place of rice.','The soft, bristly seed head bends under the weight of the grain. Its resemblance to a fox’s tail gives the plant its English name.','Toss cooked grains with roasted vegetables for a warm side dish. The grain also goes into breakfast flakes and crisp snacks.','Farmers in China began growing foxtail millet around eight thousand years ago. It is one of East Asia’s earliest cultivated grains.']
+},
+{
+ id:'finger',name:'Finger Millet',latin:'Eleusine coracana',pos:[406,417,273,171],nut:[7.5,12,5,350],
+ ru:['Пальчатое просо · Раги','В 100 г тёмно-красного зерна около 350 мг кальция. На юге Индии раги мелют в муку для лепёшек.','Из одной точки расходятся несколько колосков, словно пальцы раскрытой ладони. Так пальчатое просо получило своё название.','Из муки раги пекут лепёшки и печенье, варят густую кашу. Пророщенное зерно идёт на солод.','Раги выращивают уже несколько тысячелетий. В Южной Индии мука из этого злака до сих пор служит основой повседневных блюд.'],
+ en:['Ragi','The deep red grain provides around 350 mg of calcium per 100 g. In southern India, cooks grind it into flour for flatbreads.','Several spikes fan out from a single point like the fingers of an open hand, giving the plant its name.','Use ragi flour to make flatbreads, biscuits or a thick porridge. Sprouted grain can also be made into malt.','People have cultivated finger millet for thousands of years. Ragi flour remains a staple of everyday cooking in southern India.']
+},
+{
+ id:'proso',name:'Proso Millet',latin:'Panicum miliaceum',pos:[613,568,217,254],nut:[10.5,8,3,8],
+ ru:['Просо обыкновенное','Именно из этого проса получают знакомое нам пшено. Под оболочкой зерна скрывается жёлтая крупа.','Тонкие веточки раскидистой метёлки склоняются под тяжестью округлых зёрен. Когда с них снимают наружные плёнки, получается пшено.','Для рассыпчатого гарнира сварите пшено на воде и добавьте зелень. Для мягкой утренней каши подойдут молоко и кусочки тыквы.','В русской кухне у растения и крупы разные имена. В поле растёт просо, а в тарелке оказывается пшённая каша.'],
+ en:['Common millet','Hulling common millet reveals the bright yellow kernels known in Russian kitchens as psheno.','Fine branches bow under the weight of small round grains. Removing their outer husks reveals the yellow grain inside.','Simmer in water and finish with fresh herbs for a savoury side. For a softer breakfast porridge, try milk and diced pumpkin.','In Russian the crop and the hulled grain have different names. Proso grows in the field and psheno goes into the cooking pot.']
+},
+{
+ id:'little',name:'Little Millet',latin:'Panicum sumatrense',pos:[834,640,199,237],nut:[10.5,12,9,35],
+ ru:['Мелкое просо','Зёрнышко размером около миллиметра напоминает кунжут. В 100 г сухого зерна около 12 г клетчатки.','На тонких разветвлённых стебельках держатся крошечные светлые зёрна. Издали метёлка кажется почти прозрачной.','Мелкую крупу добавляют в каши и зерновые смеси. Её также перерабатывают в хлопья для завтрака и муку для выпечки.','В горных районах Индии и Шри-Ланки мелкое просо выращивают уже несколько тысяч лет.'],
+ en:['Small millet','The tiny grains are about a millimetre long and resemble sesame seeds. Each 100 g of dry grain contains about 12 g of fibre.','Slender branches carry tiny pale grains. From a distance the delicate seed head looks almost transparent.','Use the small grains in porridge or mixed cereals. They can also be rolled into breakfast flakes or ground into flour for baking.','Farmers in the hills of India and Sri Lanka have grown little millet for thousands of years.']
+},
+{
+ id:'pearl',name:'Pearl Millet',latin:'Pennisetum glaucum',pos:[1038,391,125,346],nut:[11.5,8.5,8,42],
+ ru:['Африканское просо · Баджра','Баджра даёт урожай даже в засушливых районах. Из округлых серо-жёлтых зёрен делают муку и хлопья.','Множество мелких зёрен плотно покрывают длинную цилиндрическую метёлку. Она возвышается над широкими зелёными листьями.','Из свежей муки баджры пекут индийские лепёшки. Цельное зерно подходит для каш, а хлопья можно добавить в мюсли.','Более четырёх тысяч лет люди выращивают этот злак в жарком климате. Баджра остаётся важной частью кухни Африки и Азии.'],
+ en:['Bajra','Bajra produces grain even in dry regions. Its round grey-yellow kernels are milled into flour or rolled into flakes.','Small grains cover a long cylindrical seed head that rises above broad green leaves.','Fresh bajra flour makes hearty Indian flatbreads. Cook whole grains into porridge or add the flakes to muesli.','For more than four thousand years people have grown this grain in hot climates. It remains a staple in parts of Africa and Asia.']
+},
+{
+ id:'browntop',name:'Browntop Millet',latin:'Urochloa ramosa',pos:[1176,588,173,293],nut:[11,14,6,20],
+ ru:['Пепельное просо','Узнать этот злак можно по буро-пурпурной верхушке. В 100 г сухого зерна около 14 г клетчатки.','Редкие веточки метёлки образуют ажурный силуэт. К созреванию верхушка приобретает характерный коричневатый оттенок.','Попробуйте смешать крупу с пшеном для завтрака. Из зерна также делают хлопья, муку для выпечки и хрустящие снеки.','В полузасушливых районах Индии местные общины издавна выращивают этот злак для домашней кухни.'],
+ en:['Brown top millet','Look for a distinctive purplish brown crown. The grain contains about 14 g of fibre per 100 g of dry grain.','Widely spaced branches trace a delicate outline. The top of the plant turns a characteristic brown as the grain matures.','Try blending the grain with common millet for breakfast. It also works in flakes, baking flour and crunchy snacks.','Local communities in the semi-arid regions of India have long grown browntop millet for their own kitchens.']
+},
+{
+ id:'sorghum',name:'Sorghum',latin:'Sorghum bicolor',pos:[1381,302,189,339],nut:[11,7,4,13],
+ ru:['Сорго · Джовар','Крупные зёрна сорго можно смолоть в муку или прогреть, чтобы они раскрылись, как крошечный попкорн.','Тяжёлая ветвистая метёлка держится на крепком стебле. У разных сортов зёрна бывают кремово-белыми, жёлтыми или красноватыми.','Из сорговой муки пекут лепёшки. Её также добавляют в смеси для выпечки. Целые зёрна можно сварить для салата или приготовить из них воздушный снек.','Сорго начали выращивать на северо-востоке Африки более пяти тысяч лет назад. В Индии его называют джовар.'],
+ en:['Jowar','The large kernels can be milled into flour or heated until they pop like miniature popcorn.','A stout stalk supports a heavy, branching seed head. Kernel colour varies by variety. Some varieties are creamy white, others yellow or reddish.','Use the flour in flatbreads and baking blends. Whole grains make a hearty salad base or a light popped snack.','Farmers first cultivated sorghum in north-eastern Africa over five thousand years ago. In India it is known as jowar.']
+},
+{
+ id:'kodo',name:'Kodo Millet',latin:'Paspalum scrobiculatum',pos:[1551,549,203,212],nut:[9,9,3.5,25],
+ ru:['Просо кодо','Серо-коричневые зёрна похожи на крошечные монетки. У готовой крупы лёгкий ореховый вкус.','Тонкие колоски выгибаются дугой. Вдоль каждого рядами сидят небольшие округлые зёрна.','Кодо можно приготовить с овощами и пряностями вместо риса в плове. Крупу также используют для каш и ферментированных блюд.','В Индии просо кодо выращивают более трёх тысяч лет. Упоминания о нём сохранились в старых индийских текстах.'],
+ en:['Kodo grass','The grey-brown grains resemble tiny coins. Once cooked, they have a mild nutty flavour.','Thin spikes curve into graceful arcs, each lined with rows of small rounded grains.','Cook kodo with vegetables and spices in place of rice in a pilaf. The grain also works in porridge and fermented dishes.','People in India have grown kodo for over three thousand years. Early Indian writings mention the grain.']
+}];
+
+grains.splice(4,0,{
+ id:'quinoa',name:'Quinoa',latin:'Chenopodium quinoa',pos:[714,496,110,216],nut:[14.5,7,4.5,47],
+ ru:['Киноа','Семена киноа содержат все девять незаменимых аминокислот. В 100 г сухого продукта около 14,5 г белка.','Киноа — псевдозерновая культура. У неё широкие зубчатые листья и плотные разветвлённые соцветия. Семена бывают кремовыми, красными и чёрными.','Варёные семена добавляют в тёплые салаты и гарниры. Из киноа также делают хлопья для завтраков, муку для выпечки и основу для зерновых батончиков.','Киноа выращивают в Андах более пяти тысяч лет. Для инков она была одним из главных продуктов питания. В 2013 году ООН посвятила киноа международный год.'],
+ en:['Andean pseudocereal','Quinoa contains all nine essential amino acids. It provides about 14.5 g of protein per 100 g of dry seeds.','Quinoa is a pseudocereal with broad, toothed leaves and dense, branching flower heads. Seeds can be cream, red or black.','Cooked quinoa works in warm salads and side dishes. Food manufacturers also use it in breakfast flakes, baking flour and snack bars.','Quinoa has been grown in the Andes for over five thousand years. It was a staple of the Inca diet. The United Nations designated 2013 the International Year of Quinoa.']
+});
