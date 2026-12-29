@@ -9,21 +9,20 @@
 <link rel="preload" href="assets/meadow.webp" as="image">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" as="font" type="font/ttf" href="assets/manrope-bold.ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script defer src="grains.js"></script>
 <script defer src="wind.js"></script>
 <script defer src="assets/previews.js"></script>
 <script defer src="products.js"></script>
 <script defer src="market.js"></script>
 <script defer src="compare.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
 <symbol id="grid" viewBox="0 0 24 24"><g stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></g></symbol>
-<symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4" stroke-width="1.9"/></symbol>
 <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
 <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
@@ -52,7 +51,6 @@
 <p data-t="strap"></p>
 </div>
 <footer>
-<button class="button audio" aria-pressed="false"><svg><use href="#sound"/></svg><span data-t="sound"></span></button>
 <div class="hint"><svg viewBox="0 0 24 28"><rect x="5" y="2" width="14" height="24" rx="7"/><path d="M12 8v4"/></svg><span></span></div>
 <button class="button cta" data-request data-t="cta" aria-haspopup="dialog"></button>
 <div class="tools">
@@ -66,5 +64,4 @@
 <dialog id="library" aria-labelledby="libtitle"></dialog>
 <dialog id="request" aria-labelledby="requestTitle"></dialog>
 <dialog id="viewer" aria-labelledby="viewTitle"></dialog>
-<audio id="ambience" src="assets/breeze.wav" loop preload="none"></audio>
 </body></html>

@@ -2,8 +2,8 @@ const $ = s=>document.querySelector(s);
 const el = (s,html)=>{const a=document.createElement(s);a.innerHTML=html;return a};
 const home=$('#home'),page=$('#page'),card=$('#card'),library=$('#library'),world=$('#world'),land=$('#landscape');
 const strings={
- ru:{compare:'Сравнить',products:'Применение',hero:'Суперфуды будущего',line:'из прошлого',strap:'Просо, сорго и киноа оптом из Индии',all:'Все культуры',cta:'Запросить образцы',sample:'Фото зерна',sound:'Звуки луга',hint:'Наведите курсор на растение',touch:'Коснитесь растения',swipe:'Листайте луг и касайтесь растений',more:'Узнать подробнее',back:'Вернуться на луг',next:'Далее',close:'Закрыть',look:'Как узнать',eat:'На кухне',story:'История',note:'На 100 г сухого зерна, ориентировочно',source:'По данным поставщика. Значения зависят от сорта и обработки.',n:['Белок','Клетчатка','Железо','Кальций'],g:'г',mg:'мг',hide:'Скрыть подписи и метки',show:'Показать подписи и метки',full:'На весь экран',exit:'Выйти из полноэкранного режима',error:'Звук недоступен'},
- en:{compare:'Compare',products:'Uses',hero:'Future superfoods',line:'with ancient roots',strap:'Millets, sorghum and quinoa from India in bulk',all:'All crops',cta:'Request samples',sample:'Grain photo',sound:'Meadow sounds',hint:'Hover over a plant',touch:'Tap a plant',swipe:'Swipe the meadow and tap a plant',more:'Learn more',back:'Back to meadow',next:'Next',close:'Close',look:'In the field',eat:'In the kitchen',story:'History',note:'Approximate values per 100 g of dry grain',source:'Based on supplier data. Values vary by variety and processing.',n:['Protein','Fibre','Iron','Calcium'],g:'g',mg:'mg',hide:'Hide labels and markers',show:'Show labels and markers',full:'Full screen',exit:'Exit full screen',error:'Sound unavailable'}
+ ru:{compare:'Сравнить',products:'Применение',hero:'Суперфуды будущего',line:'из прошлого',strap:'Просо, сорго и киноа оптом из Индии',all:'Все культуры',cta:'Запросить образцы',sample:'Фото зерна',hint:'Наведите курсор на растение',touch:'Коснитесь растения',swipe:'Листайте луг и касайтесь растений',more:'Узнать подробнее',back:'Вернуться на луг',next:'Далее',close:'Закрыть',look:'Как узнать',eat:'На кухне',story:'История',note:'На 100 г сухого зерна, ориентировочно',source:'По данным поставщика. Значения зависят от сорта и обработки.',n:['Белок','Клетчатка','Железо','Кальций'],g:'г',mg:'мг',hide:'Скрыть подписи и метки',show:'Показать подписи и метки',full:'На весь экран',exit:'Выйти из полноэкранного режима'},
+ en:{compare:'Compare',products:'Uses',hero:'Future superfoods',line:'with ancient roots',strap:'Millets, sorghum and quinoa from India in bulk',all:'All crops',cta:'Request samples',sample:'Grain photo',hint:'Hover over a plant',touch:'Tap a plant',swipe:'Swipe the meadow and tap a plant',more:'Learn more',back:'Back to meadow',next:'Next',close:'Close',look:'In the field',eat:'In the kitchen',story:'History',note:'Approximate values per 100 g of dry grain',source:'Based on supplier data. Values vary by variety and processing.',n:['Protein','Fibre','Iron','Calcium'],g:'g',mg:'mg',hide:'Hide labels and markers',show:'Show labels and markers',full:'Full screen',exit:'Exit full screen'}
 };
 let lang='ru';
 try{lang=localStorage.getItem('millets.language')==='en'?'en':'ru'}catch{}
@@ -77,7 +77,7 @@ card.onpointerenter=clearHover;
 card.onpointerleave=deferHide;
 card.onfocusin=()=>clearTimeout(hideTimer);
 card.onkeydown=e=>{if(e.key==='Tab'&&e.target.matches('[data-request]')&&!e.shiftKey){
- e.preventDefault();const n=spots[active+1]||$('.audio');hide();n.focus()
+ e.preventDefault();const cta=$('footer .cta');const n=spots[active+1]||(cta.offsetWidth?cta:$('#hide'));hide();n.focus()
 }};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#card,.spot'))hide()});
 document.addEventListener('focusin',e=>{if(!e.target.closest('#card,.spot'))hide()});
@@ -85,7 +85,7 @@ function reveal(i){land.scrollLeft=grains[i].pos[0]/1672*world.clientWidth-land.
 function ui(){
  document.documentElement.lang=lang;
  const logo=$('.brand img');logo.src='assets/eximin-'+lang+'.svg';logo.alt=lang==='ru'?'Эксимин':'Eximin';
- label($('.catalog'),t.all);label($('.audio'),t.sound);
+ label($('.catalog'),t.all);
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t[n.dataset.t]);
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
  spots.forEach((s,i)=>s.setAttribute('aria-label',heading(grains[i])+' · '+alias(grains[i])));
@@ -98,7 +98,6 @@ function render(){
  hide();if(library.open)library.close();const last=current,wasMarket=!!$('.market');
  current=grains.findIndex((g,i)=>link(i)===location.hash);
  const reading=current>=0||productRoute()||comparisonRoute();
- if(reading)sound.pause();
  home.hidden=reading;page.hidden=!reading;document.body.classList.toggle('reading',reading);
  ui();
  const uses=$('.applications');
@@ -140,14 +139,6 @@ document.addEventListener('keydown',e=>{if(!e.defaultPrevented&&e.key==='Escape'
 $('#full').hidden=!document.fullscreenEnabled;
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('#full').hidden=true}};
 document.onfullscreenchange=()=>{$('#full').innerHTML=icon(document.fullscreenElement?'shrink':'expand');ui()};
-const sound=$('#ambience'),audioButton=$('.audio');
-sound.volume=.46;
-audioButton.onclick=async()=>{
- if(!sound.paused){sound.pause();return}
- try{await sound.play()}catch{audioButton.querySelector('span').textContent=t.error}
-};
-sound.onplay=sound.onpause=()=>{audioButton.setAttribute('aria-pressed',!sound.paused)};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.pause()});
 land.onscroll=()=>{if(active>=0){if(coarse.matches)hide();else moveCard()}};
 land.addEventListener('wheel',e=>{if(land.scrollWidth>innerWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!e.ctrlKey)land.scrollLeft+=e.deltaY},{passive:true});
 let dragging=false,start=0,from=0;

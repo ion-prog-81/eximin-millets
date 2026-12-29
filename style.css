@@ -45,15 +45,12 @@ h1{font:400 min(10.3vw,18dvh)/1 var(--serif);letter-spacing:-.061em;padding-righ
 .spot[aria-expanded=true] .dot:after{display:none}
 footer{bottom:max(env(safe-area-inset-bottom),clamp(22px,4.7vh,58px));color:white}
 footer .button{border:1px solid #ffffff85;background:#122d1929;backdrop-filter:blur(14px);height:48px}
-footer .button:hover,.audio[aria-pressed=true],#hide[aria-pressed=true]{background:var(--paper);color:var(--ink)}
-.audio svg{width:20px}
-.audio[aria-pressed=true] svg{animation:sound 1s ease-in-out infinite alternate}
-@keyframes sound{to{transform:scaleY(.5)}}
+footer .button:hover,#hide[aria-pressed=true]{background:var(--paper);color:var(--ink)}
 .hint{position:absolute;left:50%;transform:translateX(-50%);gap:10px;text-shadow:0 1px 5px #0008;font-size:1rem;font-weight:500;white-space:nowrap}
 .hint svg{height:26px}
-.tools{gap:12px}
+.tools{gap:12px;margin-left:auto}
 .tools button,.close{width:48px;padding:0;border-radius:50%}
-.quiet .dot,.quiet header,.quiet .title,.quiet .hint,.quiet .audio,.quiet #full{opacity:0;visibility:hidden}
+.quiet .dot,.quiet header,.quiet .title,.quiet .hint,.quiet #full{opacity:0;visibility:hidden}
 .quiet #hide{opacity:.45}
 .quiet #hide:hover{opacity:1}
 .quiet .spot{pointer-events:none}
@@ -273,8 +270,6 @@ body:has(dialog[open]){overflow:hidden}
  .title p{font-size:clamp(.84rem,3.9vw,1.12rem)}
  header .cta{display:none}
  footer .cta{display:flex;position:absolute;left:50%;translate:-50% 0;background:var(--lime)!important;color:#173921!important;min-height:48px;box-shadow:0 4px 16px #17392229}
- footer .audio span{display:none}
- footer .audio{width:44px;padding:0}
  .tools{gap:5px}
  #full{display:none}
  #world{height:80%;top:20%;width:132dvh}
